@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Data;
 using RestaurantReservation.Db.Models;
+using RestaurantReservation.Db.Views;
 
 namespace RestaurantReservation.Db.Repositories;
 
@@ -46,5 +47,16 @@ public class EmployeeRepository
             .Where(order => order.EmployeeId == employeeId)
             .Select(order => (decimal?)order.TotalAmount)
             .AverageAsync(cancellationToken);
+    }
+
+    public async Task<List<EmployeeRestaurantDetailsView>>
+        ListEmployeeRestaurantDetailsAsync(
+            CancellationToken cancellationToken = default)
+    {
+        return await Context.EmployeeRestaurantDetails
+            .AsNoTracking()
+            .OrderBy(view => view.RestaurantName)
+            .ThenBy(view => view.EmployeeName)
+            .ToListAsync(cancellationToken);
     }
 }

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Data;
 using RestaurantReservation.Db.Models;
+using RestaurantReservation.Db.Views;
 
 namespace RestaurantReservation.Db.Repositories;
 
@@ -39,6 +40,17 @@ public class ReservationRepository
                 reservation.CustomerId == customerId)
             .OrderByDescending(reservation =>
                 reservation.ReservationDate)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<List<ReservationDetailsView>>
+        ListReservationDetailsAsync(
+            CancellationToken cancellationToken = default)
+    {
+        return await Context.ReservationDetails
+            .AsNoTracking()
+            .OrderByDescending(view =>
+                view.ReservationDate)
             .ToListAsync(cancellationToken);
     }
 }
