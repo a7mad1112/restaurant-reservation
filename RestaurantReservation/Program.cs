@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using RestaurantReservation.Db.Data;
 using RestaurantReservation.Db.Repositories;
+using RestaurantReservation.Demo;
 
 namespace RestaurantReservation;
 
@@ -30,15 +31,36 @@ internal static class Program
                 services.AddScoped<MenuItemRepository>();
                 services.AddScoped<OrderRepository>();
                 services.AddScoped<OrderItemRepository>();
+                services.AddScoped<ConsoleDemoRunner>();
             });
     }
 
     private static async Task Main(string[] args)
     {
-        using IHost host = CreateHostBuilder(args).Build();
+        using IHost host =
+            CreateHostBuilder(args).Build();
 
-        Console.WriteLine("Restaurant Reservation System");
+        using IServiceScope scope =
+            host.Services.CreateScope();
 
-        await Task.CompletedTask;
+        ConsoleDemoRunner demoRunner =
+            scope.ServiceProvider
+                .GetRequiredService<ConsoleDemoRunner>();
+
+        try
+        {
+            await demoRunner.RunAsync();
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine();
+            Console.Error.WriteLine(
+                "The demonstration failed:");
+
+            Console.Error.WriteLine(
+                exception.Message);
+
+            Environment.ExitCode = 1;
+        }
     }
 }
