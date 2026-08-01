@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using RestaurantReservation.Db.Data;
+using RestaurantReservation.Db.Repositories;
 
 namespace RestaurantReservation;
 
@@ -14,12 +15,21 @@ internal static class Program
             .ConfigureServices((context, services) =>
             {
                 string connectionString = context.Configuration
-                    .GetConnectionString("RestaurantReservationCore")
-                    ?? throw new InvalidOperationException(
-                        "Connection string 'RestaurantReservationCore' was not found.");
+                                              .GetConnectionString("RestaurantReservationCore")
+                                          ?? throw new InvalidOperationException(
+                                              "Connection string 'RestaurantReservationCore' was not found.");
 
-                services.AddDbContext<RestaurantReservationDbContext>(
-                    options => options.UseSqlServer(connectionString));
+                services.AddDbContext<RestaurantReservationDbContext>(options =>
+                    options.UseSqlServer(connectionString));
+
+                services.AddScoped<CustomerRepository>();
+                services.AddScoped<RestaurantRepository>();
+                services.AddScoped<TableRepository>();
+                services.AddScoped<ReservationRepository>();
+                services.AddScoped<EmployeeRepository>();
+                services.AddScoped<MenuItemRepository>();
+                services.AddScoped<OrderRepository>();
+                services.AddScoped<OrderItemRepository>();
             });
     }
 
