@@ -36,6 +36,12 @@ public sealed class RestaurantReservationDbContext : DbContext
         EmployeeRestaurantDetails =>
         Set<EmployeeRestaurantDetailsView>();
 
+    public decimal CalculateRestaurantRevenue(int restaurantId)
+    {
+        throw new NotSupportedException(
+            "This method is intended only for EF Core SQL translation.");
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -43,5 +49,18 @@ public sealed class RestaurantReservationDbContext : DbContext
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(RestaurantReservationDbContext).Assembly);
         DatabaseSeeder.Seed(modelBuilder);
+
+        var calculateRevenueMethod =
+            typeof(RestaurantReservationDbContext)
+                .GetMethod(
+                    nameof(CalculateRestaurantRevenue),
+                    new[] { typeof(int) })
+            ?? throw new InvalidOperationException(
+                "Could not find the restaurant revenue function method.");
+
+        modelBuilder
+            .HasDbFunction(calculateRevenueMethod)
+            .HasName("CalculateRestaurantRevenue")
+            .HasSchema("dbo");
     }
 }
