@@ -56,6 +56,48 @@ namespace RestaurantReservation.Db.Migrations
                         .HasDatabaseName("UX_Customers_Email");
 
                     b.ToTable("Customers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CustomerId = 1,
+                            Email = "ahmad.khalil@example.com",
+                            FirstName = "Ahmad",
+                            LastName = "Khalil",
+                            PhoneNumber = "0599111111"
+                        },
+                        new
+                        {
+                            CustomerId = 2,
+                            Email = "sara.nasser@example.com",
+                            FirstName = "Sara",
+                            LastName = "Nasser",
+                            PhoneNumber = "0599222222"
+                        },
+                        new
+                        {
+                            CustomerId = 3,
+                            Email = "omar.saleh@example.com",
+                            FirstName = "Omar",
+                            LastName = "Saleh",
+                            PhoneNumber = "0599333333"
+                        },
+                        new
+                        {
+                            CustomerId = 4,
+                            Email = "lina.haddad@example.com",
+                            FirstName = "Lina",
+                            LastName = "Haddad",
+                            PhoneNumber = "0599444444"
+                        },
+                        new
+                        {
+                            CustomerId = 5,
+                            Email = "yousef.mansour@example.com",
+                            FirstName = "Yousef",
+                            LastName = "Mansour",
+                            PhoneNumber = "0599555555"
+                        });
                 });
 
             modelBuilder.Entity("RestaurantReservation.Db.Models.Employee", b =>
@@ -89,6 +131,48 @@ namespace RestaurantReservation.Db.Migrations
                     b.HasIndex("RestaurantId");
 
                     b.ToTable("Employees", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            EmployeeId = 1,
+                            FirstName = "Ali",
+                            LastName = "Hamdan",
+                            Position = "Manager",
+                            RestaurantId = 1
+                        },
+                        new
+                        {
+                            EmployeeId = 2,
+                            FirstName = "Maya",
+                            LastName = "Saeed",
+                            Position = "Waiter",
+                            RestaurantId = 2
+                        },
+                        new
+                        {
+                            EmployeeId = 3,
+                            FirstName = "Kareem",
+                            LastName = "Awad",
+                            Position = "Cashier",
+                            RestaurantId = 3
+                        },
+                        new
+                        {
+                            EmployeeId = 4,
+                            FirstName = "Noor",
+                            LastName = "Jaber",
+                            Position = "Manager",
+                            RestaurantId = 4
+                        },
+                        new
+                        {
+                            EmployeeId = 5,
+                            FirstName = "Tariq",
+                            LastName = "Hasan",
+                            Position = "Waiter",
+                            RestaurantId = 5
+                        });
                 });
 
             modelBuilder.Entity("RestaurantReservation.Db.Models.MenuItem", b =>
@@ -122,6 +206,48 @@ namespace RestaurantReservation.Db.Migrations
                         {
                             t.HasCheckConstraint("CK_MenuItems_Price_NonNegative", "[Price] >= 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            ItemId = 1,
+                            Description = "Beef burger with cheese and vegetables",
+                            Name = "Classic Burger",
+                            Price = 12.50m,
+                            RestaurantId = 1
+                        },
+                        new
+                        {
+                            ItemId = 2,
+                            Description = "Pizza with tomato sauce and mozzarella",
+                            Name = "Margherita Pizza",
+                            Price = 18.00m,
+                            RestaurantId = 2
+                        },
+                        new
+                        {
+                            ItemId = 3,
+                            Description = "Pasta with chicken and cream sauce",
+                            Name = "Chicken Pasta",
+                            Price = 15.75m,
+                            RestaurantId = 3
+                        },
+                        new
+                        {
+                            ItemId = 4,
+                            Description = "Fresh vegetables with house dressing",
+                            Name = "Garden Salad",
+                            Price = 9.25m,
+                            RestaurantId = 4
+                        },
+                        new
+                        {
+                            ItemId = 5,
+                            Description = "Grilled beef steak with vegetables",
+                            Name = "Grilled Steak",
+                            Price = 30.00m,
+                            RestaurantId = 5
+                        });
                 });
 
             modelBuilder.Entity("RestaurantReservation.Db.Models.Order", b =>
@@ -154,6 +280,48 @@ namespace RestaurantReservation.Db.Migrations
                         {
                             t.HasCheckConstraint("CK_Orders_TotalAmount_NonNegative", "[TotalAmount] >= 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            OrderId = 1,
+                            EmployeeId = 1,
+                            OrderDate = new DateTime(2026, 8, 10, 18, 15, 0, 0, DateTimeKind.Unspecified),
+                            ReservationId = 1,
+                            TotalAmount = 25.00m
+                        },
+                        new
+                        {
+                            OrderId = 2,
+                            EmployeeId = 2,
+                            OrderDate = new DateTime(2026, 8, 11, 19, 20, 0, 0, DateTimeKind.Unspecified),
+                            ReservationId = 2,
+                            TotalAmount = 18.00m
+                        },
+                        new
+                        {
+                            OrderId = 3,
+                            EmployeeId = 3,
+                            OrderDate = new DateTime(2026, 8, 12, 20, 15, 0, 0, DateTimeKind.Unspecified),
+                            ReservationId = 3,
+                            TotalAmount = 31.50m
+                        },
+                        new
+                        {
+                            OrderId = 4,
+                            EmployeeId = 4,
+                            OrderDate = new DateTime(2026, 8, 13, 17, 45, 0, 0, DateTimeKind.Unspecified),
+                            ReservationId = 4,
+                            TotalAmount = 27.75m
+                        },
+                        new
+                        {
+                            OrderId = 5,
+                            EmployeeId = 5,
+                            OrderDate = new DateTime(2026, 8, 14, 21, 30, 0, 0, DateTimeKind.Unspecified),
+                            ReservationId = 5,
+                            TotalAmount = 30.00m
+                        });
                 });
 
             modelBuilder.Entity("RestaurantReservation.Db.Models.OrderItem", b =>
@@ -184,6 +352,43 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("OrderItems", null, t =>
                         {
                             t.HasCheckConstraint("CK_OrderItems_Quantity_Positive", "[Quantity] > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            OrderItemId = 1,
+                            ItemId = 1,
+                            OrderId = 1,
+                            Quantity = 2
+                        },
+                        new
+                        {
+                            OrderItemId = 2,
+                            ItemId = 2,
+                            OrderId = 2,
+                            Quantity = 1
+                        },
+                        new
+                        {
+                            OrderItemId = 3,
+                            ItemId = 3,
+                            OrderId = 3,
+                            Quantity = 2
+                        },
+                        new
+                        {
+                            OrderItemId = 4,
+                            ItemId = 4,
+                            OrderId = 4,
+                            Quantity = 3
+                        },
+                        new
+                        {
+                            OrderItemId = 5,
+                            ItemId = 5,
+                            OrderId = 5,
+                            Quantity = 1
                         });
                 });
 
@@ -224,6 +429,53 @@ namespace RestaurantReservation.Db.Migrations
                         {
                             t.HasCheckConstraint("CK_Reservations_PartySize_Positive", "[PartySize] > 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            ReservationId = 1,
+                            CustomerId = 1,
+                            PartySize = 2,
+                            ReservationDate = new DateTime(2026, 8, 10, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            RestaurantId = 1,
+                            TableId = 1
+                        },
+                        new
+                        {
+                            ReservationId = 2,
+                            CustomerId = 2,
+                            PartySize = 5,
+                            ReservationDate = new DateTime(2026, 8, 11, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            RestaurantId = 2,
+                            TableId = 2
+                        },
+                        new
+                        {
+                            ReservationId = 3,
+                            CustomerId = 3,
+                            PartySize = 6,
+                            ReservationDate = new DateTime(2026, 8, 12, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            RestaurantId = 3,
+                            TableId = 3
+                        },
+                        new
+                        {
+                            ReservationId = 4,
+                            CustomerId = 4,
+                            PartySize = 2,
+                            ReservationDate = new DateTime(2026, 8, 13, 17, 30, 0, 0, DateTimeKind.Unspecified),
+                            RestaurantId = 4,
+                            TableId = 4
+                        },
+                        new
+                        {
+                            ReservationId = 5,
+                            CustomerId = 5,
+                            PartySize = 8,
+                            ReservationDate = new DateTime(2026, 8, 14, 21, 0, 0, 0, DateTimeKind.Unspecified),
+                            RestaurantId = 5,
+                            TableId = 5
+                        });
                 });
 
             modelBuilder.Entity("RestaurantReservation.Db.Models.Restaurant", b =>
@@ -256,6 +508,48 @@ namespace RestaurantReservation.Db.Migrations
                     b.HasKey("RestaurantId");
 
                     b.ToTable("Restaurants", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            RestaurantId = 1,
+                            Address = "12 Main Street",
+                            Name = "Olive Garden",
+                            OpeningHours = "09:00 - 23:00",
+                            PhoneNumber = "0599000001"
+                        },
+                        new
+                        {
+                            RestaurantId = 2,
+                            Address = "25 City Center",
+                            Name = "Urban Plate",
+                            OpeningHours = "10:00 - 00:00",
+                            PhoneNumber = "0599000002"
+                        },
+                        new
+                        {
+                            RestaurantId = 3,
+                            Address = "8 Market Road",
+                            Name = "Pasta House",
+                            OpeningHours = "11:00 - 23:30",
+                            PhoneNumber = "0599000003"
+                        },
+                        new
+                        {
+                            RestaurantId = 4,
+                            Address = "44 Garden Avenue",
+                            Name = "Green Bowl",
+                            OpeningHours = "08:00 - 22:00",
+                            PhoneNumber = "0599000004"
+                        },
+                        new
+                        {
+                            RestaurantId = 5,
+                            Address = "3 Riverside Walk",
+                            Name = "Prime Steakhouse",
+                            OpeningHours = "12:00 - 01:00",
+                            PhoneNumber = "0599000005"
+                        });
                 });
 
             modelBuilder.Entity("RestaurantReservation.Db.Models.Table", b =>
@@ -277,6 +571,38 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Tables", null, t =>
                         {
                             t.HasCheckConstraint("CK_Tables_Capacity_Positive", "[Capacity] > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            TableId = 1,
+                            Capacity = 4,
+                            RestaurantId = 1
+                        },
+                        new
+                        {
+                            TableId = 2,
+                            Capacity = 6,
+                            RestaurantId = 2
+                        },
+                        new
+                        {
+                            TableId = 3,
+                            Capacity = 8,
+                            RestaurantId = 3
+                        },
+                        new
+                        {
+                            TableId = 4,
+                            Capacity = 2,
+                            RestaurantId = 4
+                        },
+                        new
+                        {
+                            TableId = 5,
+                            Capacity = 10,
+                            RestaurantId = 5
                         });
                 });
 
