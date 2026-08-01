@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Models;
 using RestaurantReservation.Db.Data.Seed;
+using RestaurantReservation.Db.Views;
 
 namespace RestaurantReservation.Db.Data;
 
@@ -27,6 +28,13 @@ public sealed class RestaurantReservationDbContext : DbContext
     public DbSet<MenuItem> MenuItems => Set<MenuItem>();
 
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+
+    public DbSet<ReservationDetailsView> ReservationDetails =>
+        Set<ReservationDetailsView>();
+
+    public DbSet<EmployeeRestaurantDetailsView>
+        EmployeeRestaurantDetails =>
+        Set<EmployeeRestaurantDetailsView>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
