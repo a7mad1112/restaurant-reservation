@@ -6,15 +6,18 @@ namespace RestaurantReservation.Db.Repositories;
 public abstract class CrudRepository<TEntity>
     where TEntity : class
 {
-    private readonly RestaurantReservationDbContext _context;
     private readonly DbSet<TEntity> _entities;
 
     protected CrudRepository(
         RestaurantReservationDbContext context)
     {
-        _context = context;
+        Context = context ??
+                  throw new ArgumentNullException(nameof(context));
+
         _entities = context.Set<TEntity>();
     }
+
+    protected RestaurantReservationDbContext Context { get; }
 
     protected abstract int GetPrimaryKey(TEntity entity);
 
@@ -25,7 +28,7 @@ public abstract class CrudRepository<TEntity>
         ArgumentNullException.ThrowIfNull(entity);
 
         await _entities.AddAsync(entity, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
+        await Context.SaveChangesAsync(cancellationToken);
 
         return entity;
     }
@@ -47,11 +50,11 @@ public abstract class CrudRepository<TEntity>
             return false;
         }
 
-        _context.Entry(existingEntity)
+        Context.Entry(existingEntity)
             .CurrentValues
             .SetValues(entity);
 
-        await _context.SaveChangesAsync(cancellationToken);
+        await Context.SaveChangesAsync(cancellationToken);
 
         return true;
     }
@@ -71,7 +74,7 @@ public abstract class CrudRepository<TEntity>
 
         _entities.Remove(existingEntity);
 
-        await _context.SaveChangesAsync(cancellationToken);
+        await Context.SaveChangesAsync(cancellationToken);
 
         return true;
     }

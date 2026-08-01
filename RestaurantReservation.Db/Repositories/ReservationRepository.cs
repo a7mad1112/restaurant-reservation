@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Data;
 using RestaurantReservation.Db.Models;
 
@@ -15,5 +16,29 @@ public class ReservationRepository
     protected override int GetPrimaryKey(Reservation entity)
     {
         return entity.ReservationId;
+    }
+
+    public async Task<List<Reservation>>
+        GetReservationsByCustomerAsync(
+            int customerId,
+            CancellationToken cancellationToken = default)
+    {
+        if (customerId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(customerId),
+                "Customer ID must be greater than zero.");
+        }
+
+        return await Context.Reservations
+            .AsNoTracking()
+            .Include(reservation => reservation.Customer)
+            .Include(reservation => reservation.Restaurant)
+            .Include(reservation => reservation.Table)
+            .Where(reservation =>
+                reservation.CustomerId == customerId)
+            .OrderByDescending(reservation =>
+                reservation.ReservationDate)
+            .ToListAsync(cancellationToken);
     }
 }
