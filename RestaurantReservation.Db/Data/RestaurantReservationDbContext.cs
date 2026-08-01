@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Models;
+using RestaurantReservation.Db.Data.Seed;
 
 namespace RestaurantReservation.Db.Data;
 
@@ -33,5 +34,6 @@ public sealed class RestaurantReservationDbContext : DbContext
 
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(RestaurantReservationDbContext).Assembly);
+        DatabaseSeeder.Seed(modelBuilder);
     }
 }
