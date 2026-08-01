@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Data;
 using RestaurantReservation.Db.Models;
 
@@ -15,5 +16,35 @@ public class EmployeeRepository
     protected override int GetPrimaryKey(Employee entity)
     {
         return entity.EmployeeId;
+    }
+
+    public async Task<List<Employee>> ListManagersAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await Context.Employees
+            .AsNoTracking()
+            .Include(employee => employee.Restaurant)
+            .Where(employee => employee.Position == "Manager")
+            .OrderBy(employee => employee.FirstName)
+            .ThenBy(employee => employee.LastName)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<decimal?> CalculateAverageOrderAmountAsync(
+        int employeeId,
+        CancellationToken cancellationToken = default)
+    {
+        if (employeeId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(employeeId),
+                "Employee ID must be greater than zero.");
+        }
+
+        return await Context.Orders
+            .AsNoTracking()
+            .Where(order => order.EmployeeId == employeeId)
+            .Select(order => (decimal?)order.TotalAmount)
+            .AverageAsync(cancellationToken);
     }
 }
