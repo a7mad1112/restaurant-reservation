@@ -53,4 +53,24 @@ public class ReservationRepository
                 view.ReservationDate)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<List<Reservation>> GetAllAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await Context.Reservations
+            .AsNoTracking()
+            .OrderBy(reservation => reservation.ReservationDate)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<Reservation?> GetByIdAsync(
+        int reservationId,
+        CancellationToken cancellationToken = default)
+    {
+        return await Context.Reservations
+            .AsNoTracking()
+            .SingleOrDefaultAsync(
+                reservation => reservation.ReservationId == reservationId,
+                cancellationToken);
+    }
 }

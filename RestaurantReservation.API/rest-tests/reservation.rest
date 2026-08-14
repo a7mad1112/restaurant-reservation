@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:5266
+
+### ========================================
+### Reservations
+### ========================================
+
+
+### Get all reservations
+GET {{baseUrl}}/api/reservations
+Accept: application/json
+
+
+### Get reservation by ID
+GET {{baseUrl}}/api/reservations/1
+Accept: application/json
+
+
+### Get non-existing reservation
+GET {{baseUrl}}/api/reservations/99999
+Accept: application/json
+
+
+### Create reservation
+POST {{baseUrl}}/api/reservations
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "restaurantId": 2,
+  "tableId": 2,
+  "reservationDate": "2030-01-15T19:00:00",
+  "partySize": 4
+}
+
+
+### Update reservation
+# replace 1 with the ID of a reservation to update.
+PUT {{baseUrl}}/api/reservations/1
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "restaurantId": 1,
+  "tableId": 1,
+  "reservationDate": "2030-01-15T20:00:00",
+  "partySize": 5
+}
+
+
+### Delete reservation
+# Replace 4 with the ID of a reservation you want to delete.
+DELETE {{baseUrl}}/api/reservations/14
+
+
+### Verify deleted/non-existing reservation
+GET {{baseUrl}}/api/reservations/14
+Accept: application/json

@@ -1,0 +1,128 @@
+using RestaurantReservation.API.Contracts.Reservations;
+using RestaurantReservation.Db.Models;
+using RestaurantReservation.Db.Repositories;
+
+namespace RestaurantReservation.API.Endpoints;
+
+public static class ReservationEndpoints
+{
+    public static RouteGroupBuilder MapReservationEndpoints(
+        this IEndpointRouteBuilder routes)
+    {
+        var group = routes.MapGroup("/api/reservations");
+
+        group.MapGet("/", GetAllReservations);
+        group.MapGet("/{reservationId:int}", GetReservationById);
+        group.MapPost("/", CreateReservation);
+        group.MapPut("/{reservationId:int}", UpdateReservation);
+        group.MapDelete("/{reservationId:int}", DeleteReservation);
+
+        return group;
+    }
+
+    private static async Task<IResult> GetAllReservations(
+        ReservationRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var reservations =
+            await repository.GetAllAsync(cancellationToken);
+
+        var response = reservations
+            .Select(ToResponse)
+            .ToList();
+
+        return Results.Ok(response);
+    }
+
+    private static async Task<IResult> GetReservationById(
+        int reservationId,
+        ReservationRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var reservation =
+            await repository.GetByIdAsync(
+                reservationId,
+                cancellationToken);
+
+        return reservation is null
+            ? Results.NotFound()
+            : Results.Ok(ToResponse(reservation));
+    }
+
+    private static async Task<IResult> CreateReservation(
+        ReservationRequest request,
+        ReservationRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var reservation = new Reservation
+        {
+            CustomerId = request.CustomerId,
+            RestaurantId = request.RestaurantId,
+            TableId = request.TableId,
+            ReservationDate = request.ReservationDate,
+            PartySize = request.PartySize
+        };
+
+        var createdReservation =
+            await repository.CreateAsync(
+                reservation,
+                cancellationToken);
+
+        return Results.Created(
+            $"/api/reservations/{createdReservation.ReservationId}",
+            ToResponse(createdReservation));
+    }
+
+    private static async Task<IResult> UpdateReservation(
+        int reservationId,
+        ReservationRequest request,
+        ReservationRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var reservation = new Reservation
+        {
+            ReservationId = reservationId,
+            CustomerId = request.CustomerId,
+            RestaurantId = request.RestaurantId,
+            TableId = request.TableId,
+            ReservationDate = request.ReservationDate,
+            PartySize = request.PartySize
+        };
+
+        var updated =
+            await repository.UpdateAsync(
+                reservation,
+                cancellationToken);
+
+        return updated
+            ? Results.NoContent()
+            : Results.NotFound();
+    }
+
+    private static async Task<IResult> DeleteReservation(
+        int reservationId,
+        ReservationRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var deleted =
+            await repository.DeleteAsync(
+                reservationId,
+                cancellationToken);
+
+        return deleted
+            ? Results.NoContent()
+            : Results.NotFound();
+    }
+
+    private static ReservationResponse ToResponse(
+        Reservation reservation)
+    {
+        return new ReservationResponse(
+            reservation.ReservationId,
+            reservation.CustomerId,
+            reservation.RestaurantId,
+            reservation.TableId,
+            reservation.ReservationDate,
+            reservation.PartySize);
+    }
+}
