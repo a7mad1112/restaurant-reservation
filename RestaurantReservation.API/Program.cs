@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.API.Endpoints;
 using RestaurantReservation.Db.Data;
@@ -22,6 +23,13 @@ builder.Services.AddScoped<ReservationRepository>();
 builder.Services.AddScoped<EmployeeRepository>();
 builder.Services.AddScoped<OrderRepository>();
 
+// Authentication / Authorization
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
 // Swagger
@@ -32,6 +40,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Endpoints
 app.MapReservationEndpoints();

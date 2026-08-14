@@ -9,7 +9,9 @@ public static class ReservationEndpoints
     public static RouteGroupBuilder MapReservationEndpoints(
         this IEndpointRouteBuilder routes)
     {
-        var group = routes.MapGroup("/api/reservations");
+        var group = routes
+            .MapGroup("/api/reservations")
+            .RequireAuthorization();
 
         group.MapGet("/", GetAllReservations);
         group.MapGet("/{reservationId:int}", GetReservationById);
