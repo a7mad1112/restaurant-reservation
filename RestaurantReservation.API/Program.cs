@@ -19,6 +19,8 @@ builder.Services.AddDbContext<RestaurantReservationDbContext>(options => options
 
 // Repositories
 builder.Services.AddScoped<ReservationRepository>();
+builder.Services.AddScoped<EmployeeRepository>();
+builder.Services.AddScoped<OrderRepository>();
 
 var app = builder.Build();
 
@@ -33,5 +35,6 @@ app.UseHttpsRedirection();
 
 // Endpoints
 app.MapReservationEndpoints();
+app.MapEmployeeEndpoints();
 
 app.Run();

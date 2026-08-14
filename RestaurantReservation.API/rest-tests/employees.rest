@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:5266
+
+### ========================================
+### Employees
+### ========================================
+
+### List managers
+GET {{baseUrl}}/api/employees/managers
+Accept: application/json
+
+
+### Get average order amount for employee
+GET {{baseUrl}}/api/employees/1/average-order-amount
+Accept: application/json

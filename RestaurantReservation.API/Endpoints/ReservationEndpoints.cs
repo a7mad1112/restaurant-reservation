@@ -16,7 +16,17 @@ public static class ReservationEndpoints
         group.MapPost("/", CreateReservation);
         group.MapPut("/{reservationId:int}", UpdateReservation);
         group.MapDelete("/{reservationId:int}", DeleteReservation);
+        group.MapGet(
+            "/customer/{customerId:int:min(1)}",
+            GetReservationsByCustomer);
 
+        group.MapGet(
+            "/{reservationId:int:min(1)}/orders",
+            GetOrdersAndMenuItems);
+
+        group.MapGet(
+            "/{reservationId:int:min(1)}/menu-items",
+            GetOrderedMenuItems);
         return group;
     }
 
@@ -124,5 +134,48 @@ public static class ReservationEndpoints
             reservation.TableId,
             reservation.ReservationDate,
             reservation.PartySize);
+    }
+
+    private static async Task<IResult> GetReservationsByCustomer(
+        int customerId,
+        ReservationRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var reservations =
+            await repository.GetReservationsByCustomerAsync(
+                customerId,
+                cancellationToken);
+
+        var response = reservations
+            .Select(ToResponse)
+            .ToList();
+
+        return Results.Ok(response);
+    }
+
+    private static async Task<IResult> GetOrdersAndMenuItems(
+        int reservationId,
+        OrderRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var orders =
+            await repository.ListOrdersAndMenuItemsAsync(
+                reservationId,
+                cancellationToken);
+
+        return Results.Ok(orders);
+    }
+
+    private static async Task<IResult> GetOrderedMenuItems(
+        int reservationId,
+        OrderRepository repository,
+        CancellationToken cancellationToken)
+    {
+        var menuItems =
+            await repository.ListOrderedMenuItemsAsync(
+                reservationId,
+                cancellationToken);
+
+        return Results.Ok(menuItems);
     }
 }

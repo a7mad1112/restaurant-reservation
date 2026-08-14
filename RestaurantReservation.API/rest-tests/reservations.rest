@@ -1,9 +1,8 @@
 @baseUrl = http://localhost:5266
 
 ### ========================================
-### Reservations
+### Reservation CRUD
 ### ========================================
-
 
 ### Get all reservations
 GET {{baseUrl}}/api/reservations
@@ -34,7 +33,7 @@ Content-Type: application/json
 
 
 ### Update reservation
-# replace 1 with the ID of a reservation to update.
+# Replace 1 with the ID of a reservation to update.
 PUT {{baseUrl}}/api/reservations/1
 Content-Type: application/json
 
@@ -48,10 +47,29 @@ Content-Type: application/json
 
 
 ### Delete reservation
-# Replace 4 with the ID of a reservation you want to delete.
-DELETE {{baseUrl}}/api/reservations/14
+# Prefer deleting a reservation that has no associated orders.
+DELETE {{baseUrl}}/api/reservations/15
 
 
-### Verify deleted/non-existing reservation
-GET {{baseUrl}}/api/reservations/14
+### Verify deleted reservation
+GET {{baseUrl}}/api/reservations/15
+Accept: application/json
+
+
+### ========================================
+### Reservation Queries
+### ========================================
+
+### Get reservations by customer
+GET {{baseUrl}}/api/reservations/customer/1
+Accept: application/json
+
+
+### Get orders and menu items for reservation
+GET {{baseUrl}}/api/reservations/1/orders
+Accept: application/json
+
+
+### Get ordered menu items for reservation
+GET {{baseUrl}}/api/reservations/1/menu-items
 Accept: application/json
