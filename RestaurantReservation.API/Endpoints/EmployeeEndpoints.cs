@@ -8,7 +8,9 @@ public static class EmployeeEndpoints
     public static RouteGroupBuilder MapEmployeeEndpoints(
         this IEndpointRouteBuilder routes)
     {
-        var group = routes.MapGroup("/api/employees");
+        var group = routes
+            .MapGroup("/api/employees")
+            .RequireAuthorization();
 
         group.MapGet("/managers", GetManagers);
 
@@ -55,3 +57,6 @@ public static class EmployeeEndpoints
                 averageOrderAmount));
     }
 }
+
+// create jwt token:
+// dotnet user-jwts create --project RestaurantReservation.API/RestaurantReservation.API.csproj --name api-tester

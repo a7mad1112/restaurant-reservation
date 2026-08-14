@@ -1,4 +1,5 @@
 @baseUrl = http://localhost:5266
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFwaS10ZXN0ZXIiLCJzdWIiOiJhcGktdGVzdGVyIiwianRpIjoiZjE0MDZmMTYiLCJhdWQiOlsiaHR0cDovL2xvY2FsaG9zdDo0Mzk4OCIsImh0dHBzOi8vbG9jYWxob3N0OjQ0Mzc3IiwiaHR0cDovL2xvY2FsaG9zdDo1MjY2IiwiaHR0cHM6Ly9sb2NhbGhvc3Q6NzA3NSJdLCJuYmYiOjE3ODY3Mzk1NTgsImV4cCI6MTc5NDY4ODM1OCwiaWF0IjoxNzg2NzM5NTU5LCJpc3MiOiJkb3RuZXQtdXNlci1qd3RzIn0.XUVXhCf8fLlVDl7MfjEOUbxU9toQighloZ0IRpPndu4
 
 ### ========================================
 ### Employees
@@ -7,8 +8,10 @@
 ### List managers
 GET {{baseUrl}}/api/employees/managers
 Accept: application/json
+Authorization: Bearer {{token}}
 
 
 ### Get average order amount for employee
 GET {{baseUrl}}/api/employees/1/average-order-amount
 Accept: application/json
+Authorization: Bearer {{token}}
