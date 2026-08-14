@@ -1,8 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+#
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestaurantReservation", "RestaurantReservation\RestaurantReservation.csproj", "{B9F0EBA3-D6E0-4B14-AEC5-768CE9284172}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestaurantReservation.Db", "RestaurantReservation.Db\RestaurantReservation.Db.csproj", "{BD889A76-4C27-4787-9F58-012FCE0CD045}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestaurantReservation.API", "RestaurantReservation.API\RestaurantReservation.API.csproj", "{BEB88C36-6386-4389-893D-A5E6DA00C80C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -18,5 +21,9 @@ Global
 		{BD889A76-4C27-4787-9F58-012FCE0CD045}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BD889A76-4C27-4787-9F58-012FCE0CD045}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BD889A76-4C27-4787-9F58-012FCE0CD045}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BEB88C36-6386-4389-893D-A5E6DA00C80C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BEB88C36-6386-4389-893D-A5E6DA00C80C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BEB88C36-6386-4389-893D-A5E6DA00C80C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BEB88C36-6386-4389-893D-A5E6DA00C80C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
