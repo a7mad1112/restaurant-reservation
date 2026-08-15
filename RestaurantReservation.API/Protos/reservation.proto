@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+option csharp_namespace = "RestaurantReservation.API.Protos";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/api/annotations.proto";
+
+package reservation;
+
+service ReservationService {
+    rpc GetAll (google.protobuf.Empty) returns (ReservationListResponse) {
+        option (google.api.http) = {
+            get: "/api/reservations"
+        };
+    }
+    rpc GetById (ReservationIdRequest) returns (ReservationResponse) {
+        option (google.api.http) = {
+            get: "/api/reservations/{reservationId}"
+        };
+    }
+    rpc Create (CreateReservationRequest) returns (ReservationResponse) {
+        option (google.api.http) = {
+            post: "/api/reservations"
+            body: "*"
+        };
+    }
+    rpc Update (UpdateReservationRequest) returns (google.protobuf.Empty) {
+        option (google.api.http) = {
+            put: "/api/reservations/{reservationId}"
+            body: "*"
+        };
+    }
+    rpc Delete (ReservationIdRequest) returns (google.protobuf.Empty) {
+        option (google.api.http) = {
+            delete: "/api/reservations/{reservationId}"
+        };
+    }
+}
+
+message ReservationIdRequest {
+    int32 reservationId = 1;
+}
+
+message CreateReservationRequest {
+    int32 customerId = 1;
+    int32 restaurantId = 2;
+    int32 tableId = 3;
+    google.protobuf.Timestamp reservationDate = 4;
+    int32 partySize = 5;
+}
+
+message UpdateReservationRequest {
+    int32 reservationId = 1;
+    int32 customerId = 2;
+    int32 restaurantId = 3;
+    int32 tableId = 4;
+    google.protobuf.Timestamp reservationDate = 5;
+    int32 partySize = 6;
+}
+
+message ReservationResponse {
+    int32 reservationId = 1;
+    int32 customerId = 2;
+    int32 restaurantId = 3;
+    int32 tableId = 4;
+    google.protobuf.Timestamp reservationDate = 5;
+    int32 partySize = 6;
+}
+
+message ReservationListResponse {
+    repeated ReservationResponse reservations = 1;
+}

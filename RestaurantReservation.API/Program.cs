@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.API.Endpoints;
 using RestaurantReservation.API.Middleware;
+using RestaurantReservation.API.Services;
 using RestaurantReservation.Db.Data;
 using RestaurantReservation.Db.Repositories;
 
@@ -59,6 +60,7 @@ builder.Services
     .AddJwtBearer();
 
 builder.Services.AddAuthorization();
+builder.Services.AddGrpc().AddJsonTranscoding();
 
 var app = builder.Build();
 
@@ -74,7 +76,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // Endpoints
-app.MapReservationEndpoints();
+// app.MapReservationEndpoints(); // Replaced with gRPC below
 app.MapEmployeeEndpoints();
+app.MapGrpcService<ReservationGrpcService>();
 
 app.Run();
