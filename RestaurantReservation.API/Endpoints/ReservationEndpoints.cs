@@ -15,27 +15,69 @@ public static class ReservationEndpoints
             .MapGroup("/api/reservations")
             .RequireAuthorization();
 
-        group.MapGet("/", GetAllReservations);
-        group.MapGet("/{reservationId:int}", GetReservationById);
+        group.MapGet("/", GetAllReservations)
+            .WithSummary("Get all reservations")
+            .WithDescription("Retrieves a list of all restaurant reservations.")
+            .Produces<List<ReservationResponse>>(StatusCodes.Status200OK)
+            .WithOpenApi();
+
+        group.MapGet("/{reservationId:int}", GetReservationById)
+            .WithSummary("Get a reservation by ID")
+            .WithDescription("Retrieves the details of a specific reservation.")
+            .Produces<ReservationResponse>(StatusCodes.Status200OK)
+            .Produces<ProblemDetails>(StatusCodes.Status404NotFound)
+            .WithOpenApi();
         
         group.MapPost("/", CreateReservation)
-            .AddEndpointFilter<ValidationFilter<ReservationRequest>>();
+            .AddEndpointFilter<ValidationFilter<ReservationRequest>>()
+            .WithSummary("Create a new reservation")
+            .WithDescription("Creates a new reservation with the given details.")
+            .Produces<ReservationResponse>(StatusCodes.Status201Created)
+            .Produces<HttpValidationProblemDetails>(StatusCodes.Status400BadRequest)
+            .WithOpenApi();
             
         group.MapPut("/{reservationId:int}", UpdateReservation)
-            .AddEndpointFilter<ValidationFilter<ReservationRequest>>();
+            .AddEndpointFilter<ValidationFilter<ReservationRequest>>()
+            .WithSummary("Update a reservation")
+            .WithDescription("Updates an existing reservation by its ID.")
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces<HttpValidationProblemDetails>(StatusCodes.Status400BadRequest)
+            .Produces<ProblemDetails>(StatusCodes.Status404NotFound)
+            .WithOpenApi();
             
-        group.MapDelete("/{reservationId:int}", DeleteReservation);
+        group.MapDelete("/{reservationId:int}", DeleteReservation)
+            .WithSummary("Delete a reservation")
+            .WithDescription("Deletes a specific reservation. Fails if the reservation has associated orders.")
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces<ProblemDetails>(StatusCodes.Status404NotFound)
+            .Produces<ProblemDetails>(StatusCodes.Status409Conflict)
+            .WithOpenApi();
+
         group.MapGet(
             "/customer/{customerId:int:min(1)}",
-            GetReservationsByCustomer);
+            GetReservationsByCustomer)
+            .WithSummary("Get reservations by customer ID")
+            .WithDescription("Retrieves all reservations made by a specific customer.")
+            .Produces<List<ReservationResponse>>(StatusCodes.Status200OK)
+            .WithOpenApi();
 
         group.MapGet(
             "/{reservationId:int:min(1)}/orders",
-            GetOrdersAndMenuItems);
+            GetOrdersAndMenuItems)
+            .WithSummary("Get orders and menu items for a reservation")
+            .WithDescription("Retrieves all orders and their associated menu items for a given reservation.")
+            .Produces<List<RestaurantReservation.Db.DTOs.OrderWithMenuItemsDto>>(StatusCodes.Status200OK)
+            .Produces<ProblemDetails>(StatusCodes.Status404NotFound)
+            .WithOpenApi();
 
         group.MapGet(
             "/{reservationId:int:min(1)}/menu-items",
-            GetOrderedMenuItems);
+            GetOrderedMenuItems)
+            .WithSummary("Get ordered menu items for a reservation")
+            .WithDescription("Retrieves all menu items ordered across all orders for a specific reservation.")
+            .Produces<List<RestaurantReservation.Db.DTOs.OrderedMenuItemDto>>(StatusCodes.Status200OK)
+            .Produces<ProblemDetails>(StatusCodes.Status404NotFound)
+            .WithOpenApi();
         return group;
     }
 

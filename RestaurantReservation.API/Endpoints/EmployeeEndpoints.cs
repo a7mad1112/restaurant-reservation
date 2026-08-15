@@ -12,11 +12,19 @@ public static class EmployeeEndpoints
             .MapGroup("/api/employees")
             .RequireAuthorization();
 
-        group.MapGet("/managers", GetManagers);
+        group.MapGet("/managers", GetManagers)
+            .WithSummary("Get all managers")
+            .WithDescription("Retrieves a list of all employees who are managers, including their restaurant details.")
+            .Produces<List<ManagerResponse>>(StatusCodes.Status200OK)
+            .WithOpenApi();
 
         group.MapGet(
             "/{employeeId:int:min(1)}/average-order-amount",
-            GetAverageOrderAmount);
+            GetAverageOrderAmount)
+            .WithSummary("Get average order amount for an employee")
+            .WithDescription("Calculates and returns the average amount of orders processed by a specific employee.")
+            .Produces<AverageOrderAmountResponse>(StatusCodes.Status200OK)
+            .WithOpenApi();
 
         return group;
     }
