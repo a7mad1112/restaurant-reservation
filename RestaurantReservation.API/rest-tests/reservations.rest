@@ -52,10 +52,48 @@ Authorization: Bearer {{token}}
 }
 
 
-### Delete reservation
+### Delete reservation (Successful)
 # Prefer deleting a reservation that has no associated orders.
 DELETE {{baseUrl}}/api/reservations/16
 Authorization: Bearer {{token}}
+
+
+### Delete reservation with associated orders (Expect 409 Conflict)
+# Assuming reservation 1 has associated orders.
+DELETE {{baseUrl}}/api/reservations/1
+Authorization: Bearer {{token}}
+
+
+### ========================================
+### Validation Testing
+### ========================================
+
+### Create reservation - Invalid CustomerId, RestaurantId, TableId, and PartySize
+POST {{baseUrl}}/api/reservations
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerId": 0,
+  "restaurantId": 0,
+  "tableId": 0,
+  "reservationDate": "2030-01-15T19:00:00",
+  "partySize": 0
+}
+
+
+### Create reservation - Missing/Invalid Date (Expect 400 Bad Request)
+POST {{baseUrl}}/api/reservations
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerId": 1,
+  "restaurantId": 2,
+  "tableId": 2,
+  "partySize": 4
+}
+
 
 
 ### Verify deleted reservation

@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Mvc;
 using RestaurantReservation.API.Contracts.Reservations;
+using RestaurantReservation.API.Filters;
 using RestaurantReservation.Db.Models;
 using RestaurantReservation.Db.Repositories;
 
@@ -15,8 +17,13 @@ public static class ReservationEndpoints
 
         group.MapGet("/", GetAllReservations);
         group.MapGet("/{reservationId:int}", GetReservationById);
-        group.MapPost("/", CreateReservation);
-        group.MapPut("/{reservationId:int}", UpdateReservation);
+        
+        group.MapPost("/", CreateReservation)
+            .AddEndpointFilter<ValidationFilter<ReservationRequest>>();
+            
+        group.MapPut("/{reservationId:int}", UpdateReservation)
+            .AddEndpointFilter<ValidationFilter<ReservationRequest>>();
+            
         group.MapDelete("/{reservationId:int}", DeleteReservation);
         group.MapGet(
             "/customer/{customerId:int:min(1)}",
@@ -57,7 +64,7 @@ public static class ReservationEndpoints
                 cancellationToken);
 
         return reservation is null
-            ? Results.NotFound()
+            ? Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Reservation not found", detail: $"Reservation with ID {reservationId} was not found.")
             : Results.Ok(ToResponse(reservation));
     }
 
@@ -108,7 +115,7 @@ public static class ReservationEndpoints
 
         return updated
             ? Results.NoContent()
-            : Results.NotFound();
+            : Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Reservation not found", detail: $"Reservation with ID {reservationId} was not found.");
     }
 
     private static async Task<IResult> DeleteReservation(
@@ -123,7 +130,7 @@ public static class ReservationEndpoints
 
         return deleted
             ? Results.NoContent()
-            : Results.NotFound();
+            : Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Reservation not found", detail: $"Reservation with ID {reservationId} was not found.");
     }
 
     private static ReservationResponse ToResponse(
